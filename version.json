@@ -2,12 +2,12 @@
   "version": "1.0.1",
   "notes": "更新开关改为每次断电重启自动恢复关闭；版本号升级至 1.0.1",
   "low21": {
-    "url": "https://yuhua2025.github.io/xiaozhi-esp32-dayustar/firmware/timebox_1.0.1-low21.bin",
+    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.1-low21.bin",
     "size": 5437520,
     "sha256": "4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427"
   },
   "high21": {
-    "url": "https://yuhua2025.github.io/xiaozhi-esp32-dayustar/firmware/timebox_1.0.1-high21.bin",
+    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.1-high21.bin",
     "size": 5437504,
     "sha256": "f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7"
   }
