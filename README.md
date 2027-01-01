@@ -169,6 +169,25 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 
 > 危险命令提醒：串口命令 `PWR` 会立即触发关机，`RB` 会软件重启，`CLR` 会清空 WiFi 配置并重启——非调试人员请勿发送。
 
+
+### 6.4 GitHub Pages 托管通道（备选，避免 github.com 主站连接超时）
+
+实测国内网络裸连 `github.com`（`20.205.243.x`）TCP 443 间歇性超时（设备端报「无法连接更新服务器」`err=0x7002`），而 **GitHub Pages 节点（`185.199.108~111.153`）直连稳定、200 直出不跳转**。
+本仓库 `firmware` 分支已开启 GitHub Pages，Pages 根目录下的 `version.json` 中的固件 `url` 已全部指向 Pages 自身路径（全程不访问 `github.com`）：
+
+- Pages 清单地址：`https://yuhua2025.github.io/xiaozhi-esp32-dayustar/version.json`
+- 给当前已联网设备临时切换为该地址（写入 NVS，升级分区切换后依然保留）：
+  1. 串口发送 `ou url https://yuhua2025.github.io/xiaozhi-esp32-dayustar/version.json`
+  2. 串口发送 `ou on`（或在版本更新页按 `VOL+`）
+  3. 进入「设置 → 版本更新」，按 `BOOT` 检查到 `1.0.1` 后再按 `BOOT` 确认升级
+- **恢复使用 Release 默认清单**：串口发送 `ou default` 清除 NVS 自定义地址即可。
+- **绑定自己的自定义域名（推荐用于全国零售分发）**：
+  1. 在域名 DNS 解析里添加一条 `CNAME` 记录：主机记录如 `ota`，记录值填 `yuhua2025.github.io`。
+  2. 在 `firmware` 分支根目录新建 `CNAME` 文件（内容只写一行 `ota.你的域名.com`），并在 GitHub 仓库 **Settings → Pages → Custom domain** 填入该域名并保存。
+  3. 注意：绑定自定义域名后，GitHub 会把 `yuhua2025.github.io/xiaozhi-esp32-dayustar/...` 重定向到自定义域名根路径，因此务必同步把分支根目录 `version.json` 里的 `url` 改为绝对地址 `https://ota.你的域名.com/firmware/timebox_x.y.z-low21.bin`（固件要求 `url` 必须带 `http://` 或 `https://` 前缀）。
+  4. 若域名已完成 ICP 备案，可在 Pages 勾选 **Enforce HTTPS** 后走 `https://`；未备案域名若无法开启 HTTPS，固件同样支持 `http://` 清单与下载地址（固件本身仍有 SHA256 强校验防篡改）。
+- **速度预期**：Pages 下载固件实测约 **34 KB/s**（5.4MB 约需 2.5~3 分钟），比 Release CDN 慢，但连接成功率高；升级期间进度条持续刷新、不会超时，耐心等进度条走完即可。
+
 ## 7. 按键操作速查
 
 | 页面 | `VOL-` | `VOL+` | `BOOT` 短按 | `BOOT` 长按 |
