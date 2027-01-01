@@ -12,7 +12,7 @@
 | :--- | :--- |
 | 固件版本号 | **`1.0.0`**（设备内显示为 `1.0.0-low` 或 `1.0.0-high`） |
 | 发布日期 | 2027-01-01 |
-| 在线升级清单地址（内置默认） | `https://raw.githubusercontent.com/yuhua2025/xiaozhi-esp32-dayustar/firmware/version.json` |
+| 在线升级清单地址（内置默认） | `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json` |
 
 ## 2. 板型区分（刷机前必读，非常重要！）
 
@@ -126,6 +126,10 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 
 设备内置独立的零售固件 OTA 模块，**不使用也不覆盖小智官方系统的 OTA 固件**。
 
+- 默认在线升级清单地址：`https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json`（设备通过 HTTPS 自动跟随跳转获取最新 Release 的清单）。
+- **为什么 OTA 用 Release 附件链接而不用 `raw.githubusercontent.com`？** 实测国内网络直连时 `raw.githubusercontent.com` 常被连接重置，而 `github.com/releases/download/...` 跳转的附件 CDN 直连稳定可达。因此固件默认与 `version.json` 内的固件 `url` 全部使用 Release 附件地址。
+- 发布页（供电脑端下载与查看）：`https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases`（最新版本直达 `.../releases/latest`）。
+
 ### 6.1 用户操作流程
 
 1. 机器先通过「设置 → WiFi 设置」连上家庭/店铺 WiFi（成功联网校时后即具备网络）。
@@ -177,30 +181,36 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 ## 8. 后续发布新版本指南（维护者）
 
 设备每次检查只比对 `version` 前三段 `x.y.z` 数字，**只升不降**（远端版本号严格大于当前机器版本才提示新版本）。
+因为设备内置默认地址是 `.../releases/latest/download/version.json`（永远指向 GitHub 最新正式 Release 中名为 `version.json` 的附件），所以**发布新版本只需建一个新的 GitHub Release 并上传同名附件**，所有开了更新开关的设备就能检查到新版本，无需改动固件代码或重刷设备。
 
-1. 用新固件编译出的两个 App `.bin`（记得两个板型各自的 `FW_VERSION` 改为如 `1.0.1-low` / `1.0.1-high`）。
-2. 将 `.bin` 上传到本分支 `firmware/` 目录（或用 GitHub Releases 附件直链）。
-3. 更新根目录 `version.json` 中的 `version`、每个板型的 `url`、`size`（字节数）和 `sha256`，保持 `low21` / `high21` 分开填写，示例：
+推荐发布步骤：
+
+1. 编译两个板型的新固件，记得先把两边 `config.h` 的 `FW_VERSION` 分别改为如 `1.0.1-low` / `1.0.1-high`（`FW_BOARD_TAG` 保持 `low21` / `high21` 不变）。
+2. 在 GitHub 仓库点 **Releases → Draft a new release**，Tag 填 `v1.0.1`，Target 选 `firmware` 分支，标题如 `时光盒零售固件 v1.0.1`，**保持 Set as the latest release**。
+3. 在 Release 附件区上传以下同名文件：
+   - `timebox_1.0.1-low21.bin`、`timebox_1.0.1-high21.bin`（也可沿用 `timebox_x.y.z` 命名，与下面 `version.json` 的 `url` 一致即可）
+   - `version.json`（内容见下，**`low21.url` 与 `high21.url` 填本次 Release 附件直链** `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/...`）
+   - 可选：更新后的 `README.md`、`factory` 整刷 zip 包
+4. `version.json` 示例（`size` 与 `sha256` 必须与上传的 bin 完全一致，可用工作区 `tools/make_ota_manifest.py` 自动生成）：
 
 ```json
 {
   "version": "1.0.1",
   "notes": "更新说明",
   "low21": {
-    "url": "https://raw.githubusercontent.com/yuhua2025/xiaozhi-esp32-dayustar/firmware/firmware/timebox_1.0.1-low21.bin",
+    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-low21.bin",
     "size": 5437600,
     "sha256": "<64位十六进制sha256>"
   },
   "high21": {
-    "url": "https://raw.githubusercontent.com/yuhua2025/xiaozhi-esp32-dayustar/firmware/firmware/timebox_1.0.1-high21.bin",
+    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-high21.bin",
     "size": 5437600,
     "sha256": "<64位十六进制sha256>"
   }
 }
 ```
 
-4. 提交到本分支（`firmware`）即可生效，无需额外建 Release；固件端支持 GitHub 30x 跳转与长签名下载链接。
-   - 建议更新 `version.json` 时先改好固件 `.bin` 再更新清单（或直接一次 commit 原子提交），避免新清单指向尚未上传的固件。
+> 本 `firmware` 分支同时保留各版本固件副本与 `version.json` 备份（方便浏览与归档）；设备实际拉取的是 Release 中的 `version.json` 和附件。
 
 ## 9. v1.0.0 更新日志
 
