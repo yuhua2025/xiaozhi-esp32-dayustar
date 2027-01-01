@@ -10,10 +10,10 @@
 
 | 项目 | 版本与信息 |
 | :--- | :--- |
-| 固件版本号 | **`1.0.1`**（设备内显示为 `1.0.1-low` 或 `1.0.1-high`） |
+| 固件版本号 | **`1.0.2`**（设备内显示为 `1.0.2-low` 或 `1.0.2-high`） |
 | 发布日期 | 2027-01-01 |
-| 在线升级清单地址（内置默认） | `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json`（GitHub Release 通道） |
-| 国内直连稳定 OTA 清单地址（GitHub Pages 自定义域名，已实测真机可用） | `https://timebox-ota.515166.xyz/version.json` |
+| 在线升级主清单（v1.0.2 起内置默认） | `https://timebox-ota.515166.xyz/version.json`（自定义域名 / GitHub Pages） |
+| 在线升级备用清单（v1.0.2 起自动兜底） | `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json`（GitHub Release 通道） |
 
 ## 2. 板型区分（刷机前必读，非常重要！）
 
@@ -21,8 +21,8 @@
 
 | 板型 | 自动关机引脚 GPIO21 触发条件 | 平时保持电平 | 设备内版本显示 | 应用固件文件 |
 | :--- | :--- | :--- | :--- | :--- |
-| **低电平关机板** | 低电平持续 ≥ 3 秒断电 | **高电平（1）** | `1.0.1-low`（`board=low21`） | `firmware/timebox_1.0.1-low21.bin` |
-| **高电平关机板** | 高电平持续 ≥ 3 秒断电 | **低电平（0）** | `1.0.1-high`（`board=high21`） | `firmware/timebox_1.0.1-high21.bin` |
+| **低电平关机板** | 低电平持续 ≥ 3 秒断电 | **高电平（1）** | `1.0.2-low`（`board=low21`） | `firmware/timebox_1.0.2-low21.bin` |
+| **高电平关机板** | 高电平持续 ≥ 3 秒断电 | **低电平（0）** | `1.0.2-high`（`board=high21`） | `firmware/timebox_1.0.2-high21.bin` |
 
 - **后果警告**：如果把 `high21` 固件刷进低电平关机板（或反之），开机后 GPIO21 初始电平会与供电保持要求相反，导致机器启动即断电无法运行。
 - **在线 OTA 不会刷错**：在线升级清单 `version.json` 中按 `low21` 与 `high21` 分开存放固件地址和校验值，设备只读取自己板型对应的子项；若清单缺少本板型或校验值不全，会拒绝升级。
@@ -31,8 +31,10 @@
 
 ```text
 firmware/                                   # OTA / 日常升级用的 App 应用固件（烧录到 0x10000）
-  ├── timebox_1.0.1-low21.bin               # 低电平关机板应用固件（当前最新 1.0.1）
-  ├── timebox_1.0.1-high21.bin              # 高电平关机板应用固件（当前最新 1.0.1）
+  ├── timebox_1.0.2-low21.bin               # 低电平关机板应用固件（当前最新 1.0.2）
+  ├── timebox_1.0.2-high21.bin              # 高电平关机板应用固件（当前最新 1.0.2）
+  ├── timebox_1.0.1-low21.bin               # 历史 1.0.1 低电平关机板固件
+  ├── timebox_1.0.1-high21.bin              # 历史 1.0.1 高电平关机板固件
   ├── timebox_1.0.0-low21.bin               # 历史 1.0.0 低电平关机板固件（备份归档）
   └── timebox_1.0.0-high21.bin              # 历史 1.0.0 高电平关机板固件（备份归档）
 factory/                                    # 首次出厂 / 全新空白板整刷文件（日常升级勿动）
@@ -48,8 +50,10 @@ README.md                                   # 本说明文档
 
 | 文件 | 大小（字节） | SHA256 |
 | :--- | ---: | :--- |
-| `firmware/timebox_1.0.1-low21.bin` | 5,437,520 | `4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427` |
-| `firmware/timebox_1.0.1-high21.bin` | 5,437,504 | `f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7` |
+| `firmware/timebox_1.0.2-low21.bin` | 5,438,256 | `8bb2d82ee7c8f347f082fca6c388edf352ab45d73ef7e1709b00d2e065de26a5` |
+| `firmware/timebox_1.0.2-high21.bin` | 5,438,256 | `91bddccc7b761b5b386b89b3bb6246c11ab838a2425214624ea458f37bfb74f5` |
+| `firmware/timebox_1.0.1-low21.bin`（历史） | 5,437,520 | `4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427` |
+| `firmware/timebox_1.0.1-high21.bin`（历史） | 5,437,504 | `f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7` |
 | `firmware/timebox_1.0.0-low21.bin`（历史） | 5,437,600 | `13bf130c961c00d196dd1424dde74b808edd5dc761e26db7d65d36d7d6c0b296` |
 | `firmware/timebox_1.0.0-high21.bin`（历史） | 5,437,600 | `713940995dacf3756a79ca8075da2dc0caa7756976f69c6c48ed3bc5c0c124ae` |
 | `factory/bootloader.bin` | 18,720 | `bc046d31a3f9afffe952e2add427e0dc94a16f9344b28a274706bdf5fd8b1036` |
@@ -95,7 +99,7 @@ README.md                                   # 本说明文档
 # 低电平关机板示例
 esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
   --flash-mode dio --flash-freq 80m --flash-size 16MB \
-  0x10000 firmware/timebox_1.0.1-low21.bin
+  0x10000 firmware/timebox_1.0.2-low21.bin
 ```
 
 > 如果机器之前不在 `app0` 槽位（例如之前做过 OTA 落到了 `app1`），刷 `0x10000` 后如想强制从 `ota_0` 启动，需确保 `otadata` 指向 `ota_0`；一般情况下直接在机器上用「设置 → 版本更新」走在线 OTA 最省心。
@@ -105,13 +109,13 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 先刷 4 段系统分区（以下可合并为一条 `write-flash` 命令）：
 
 ```bash
-# 以低电平关机板为例；高电平关机板请把最后一条路径换成 timebox_1.0.1-high21.bin
+# 以低电平关机板为例；高电平关机板请把最后一条路径换成 timebox_1.0.2-high21.bin
 esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
   --flash-mode dio --flash-freq 80m --flash-size 16MB \
   0x0     factory/bootloader.bin \
   0x8000  factory/partitions.bin \
   0xe000  factory/boot_app0.bin \
-  0x10000 firmware/timebox_1.0.1-low21.bin
+  0x10000 firmware/timebox_1.0.2-low21.bin
 ```
 
 若该板 Flash 从未烧过唤醒模型（或 `spiffs` 被全擦过），还需单独写入唤醒模型：
@@ -131,7 +135,8 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 
 设备内置独立的零售固件 OTA 模块，**不使用也不覆盖小智官方系统的 OTA 固件**。
 
-- 默认在线升级清单地址：`https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json`（设备通过 HTTPS 自动跟随跳转获取最新 Release 的清单）。
+- **v1.0.2 起内置主备双清单**：主清单默认 `https://timebox-ota.515166.xyz/version.json`（自定义域名，直连快且稳）；备用清单 `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json`（GitHub Release 通道）。
+- **主备自动切换规则**：检查更新时先拉主清单；遇到 TCP 连接失败、HTTP 非 200、读取超时或清单 JSON/板型字段/哈希校验失败，自动切换备用清单再拉一次，两份都失败才提示错误。若串口 `ou url` 设置了自定义清单地址，该地址作为主清单优先尝试，失败同样自动兜底备用清单。下载固件则直接使用成功那份清单里本板型对应的 `url`（两条通道各自闭环、不交叉）。串口 `ou` 输出的 `used=` 字段显示上次实际成功使用的清单 URL。
 - **为什么 OTA 用 Release 附件链接而不用 `raw.githubusercontent.com`？** 实测国内网络直连时 `raw.githubusercontent.com` 常被连接重置，而 `github.com/releases/download/...` 跳转的附件 CDN 直连稳定可达。因此固件默认与 `version.json` 内的固件 `url` 全部使用 Release 附件地址。
 - 发布页（供电脑端下载与查看）：`https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases`（最新版本直达 `.../releases/latest`）。
 
@@ -234,6 +239,11 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 > 本 `firmware` 分支同时保留各版本固件副本与 `version.json` 备份（方便浏览与归档）；设备实际拉取的是 Release 中的 `version.json` 和附件。
 
 ## 9. 更新日志
+
+### v1.0.2（2027-01-01）
+- **新增主备双清单自动切换**：检查更新先拉自定义域名主清单 `timebox-ota.515166.xyz/version.json`，失败自动兜底 GitHub Release `latest/download/version.json` 备用清单；串口 `ou` 新增 `used=` 字段显示实际成功的清单来源。
+- **编译内置默认更新地址改为自定义域名**：`FW_UPDATE_DEFAULT_URL` 默认即为 `https://timebox-ota.515166.xyz/version.json`，全新出厂设备不插串口配置也默认走自定义域名检查更新（设备串口 `ou default` 清除 NVS 覆盖后即回到该内置默认地址）。
+- 版本号升级为 `1.0.2-low` / `1.0.2-high`；保持 v1.0.1 的「更新开关每次开机自动恢复关闭」特性。
 
 ### v1.0.1（2027-01-01）
 - **更新开关每次断电重启自动恢复关闭**：更新开关改为纯运行时状态，不再写入 NVS 持久化（旧版遗留的 `otaup_en` 忽略），每次开机/重启/OTA 完成后均强制回到关闭状态，用户需手动按 `VOL+` 开启才能检查更新；同时减少 NVS Flash 写入磨损。

@@ -1,14 +1,14 @@
 {
-  "version": "1.0.1",
-  "notes": "更新开关改为每次断电重启自动恢复关闭；版本号升级至 1.0.1",
+  "version": "1.0.2",
+  "notes": "新增主备双清单自动切换；编译默认更新地址改为自定义域名 timebox-ota.515166.xyz；更新开关每次开机自动关闭",
   "low21": {
-    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.1-low21.bin",
-    "size": 5437520,
-    "sha256": "4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427"
+    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.2-low21.bin",
+    "size": 5438256,
+    "sha256": "8bb2d82ee7c8f347f082fca6c388edf352ab45d73ef7e1709b00d2e065de26a5"
   },
   "high21": {
-    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.1-high21.bin",
-    "size": 5437504,
-    "sha256": "f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7"
+    "url": "https://timebox-ota.515166.xyz/firmware/timebox_1.0.2-high21.bin",
+    "size": 5438256,
+    "sha256": "91bddccc7b761b5b386b89b3bb6246c11ab838a2425214624ea458f37bfb74f5"
   }
 }
