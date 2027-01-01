@@ -10,7 +10,7 @@
 
 | 项目 | 版本与信息 |
 | :--- | :--- |
-| 固件版本号 | **`1.0.0`**（设备内显示为 `1.0.0-low` 或 `1.0.0-high`） |
+| 固件版本号 | **`1.0.1`**（设备内显示为 `1.0.1-low` 或 `1.0.1-high`） |
 | 发布日期 | 2027-01-01 |
 | 在线升级清单地址（内置默认） | `https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/latest/download/version.json` |
 
@@ -20,8 +20,8 @@
 
 | 板型 | 自动关机引脚 GPIO21 触发条件 | 平时保持电平 | 设备内版本显示 | 应用固件文件 |
 | :--- | :--- | :--- | :--- | :--- |
-| **低电平关机板** | 低电平持续 ≥ 3 秒断电 | **高电平（1）** | `1.0.0-low`（`board=low21`） | `firmware/timebox_1.0.0-low21.bin` |
-| **高电平关机板** | 高电平持续 ≥ 3 秒断电 | **低电平（0）** | `1.0.0-high`（`board=high21`） | `firmware/timebox_1.0.0-high21.bin` |
+| **低电平关机板** | 低电平持续 ≥ 3 秒断电 | **高电平（1）** | `1.0.1-low`（`board=low21`） | `firmware/timebox_1.0.1-low21.bin` |
+| **高电平关机板** | 高电平持续 ≥ 3 秒断电 | **低电平（0）** | `1.0.1-high`（`board=high21`） | `firmware/timebox_1.0.1-high21.bin` |
 
 - **后果警告**：如果把 `high21` 固件刷进低电平关机板（或反之），开机后 GPIO21 初始电平会与供电保持要求相反，导致机器启动即断电无法运行。
 - **在线 OTA 不会刷错**：在线升级清单 `version.json` 中按 `low21` 与 `high21` 分开存放固件地址和校验值，设备只读取自己板型对应的子项；若清单缺少本板型或校验值不全，会拒绝升级。
@@ -30,8 +30,10 @@
 
 ```text
 firmware/                                   # OTA / 日常升级用的 App 应用固件（烧录到 0x10000）
-  ├── timebox_1.0.0-low21.bin               # 低电平关机板应用固件
-  └── timebox_1.0.0-high21.bin              # 高电平关机板应用固件
+  ├── timebox_1.0.1-low21.bin               # 低电平关机板应用固件（当前最新 1.0.1）
+  ├── timebox_1.0.1-high21.bin              # 高电平关机板应用固件（当前最新 1.0.1）
+  ├── timebox_1.0.0-low21.bin               # 历史 1.0.0 低电平关机板固件（备份归档）
+  └── timebox_1.0.0-high21.bin              # 历史 1.0.0 高电平关机板固件（备份归档）
 factory/                                    # 首次出厂 / 全新空白板整刷文件（日常升级勿动）
   ├── bootloader.bin                        # Bootloader（0x0）
   ├── partitions.bin                        # 分区表（0x8000）
@@ -45,8 +47,10 @@ README.md                                   # 本说明文档
 
 | 文件 | 大小（字节） | SHA256 |
 | :--- | ---: | :--- |
-| `firmware/timebox_1.0.0-low21.bin` | 5,437,600 | `395d07b774e0a8ddea3ca1a4cb773e33dd8843cad05e62b591a61cb3e9a64349` |
-| `firmware/timebox_1.0.0-high21.bin` | 5,437,600 | `6b6cd3c66d62ed547405a11c2c1c10cfb017c5a80a9e072401f40a133a87a9cc` |
+| `firmware/timebox_1.0.1-low21.bin` | 5,437,520 | `4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427` |
+| `firmware/timebox_1.0.1-high21.bin` | 5,437,504 | `f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7` |
+| `firmware/timebox_1.0.0-low21.bin`（历史） | 5,437,600 | `13bf130c961c00d196dd1424dde74b808edd5dc761e26db7d65d36d7d6c0b296` |
+| `firmware/timebox_1.0.0-high21.bin`（历史） | 5,437,600 | `713940995dacf3756a79ca8075da2dc0caa7756976f69c6c48ed3bc5c0c124ae` |
 | `factory/bootloader.bin` | 18,720 | `bc046d31a3f9afffe952e2add427e0dc94a16f9344b28a274706bdf5fd8b1036` |
 | `factory/partitions.bin` | 3,072 | `6731888b421c3946dac16356659877021e0f46dbd1c55abafa17989eb7265387` |
 | `factory/boot_app0.bin` | 8,192 | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
@@ -71,7 +75,7 @@ README.md                                   # 本说明文档
 
 | 分区名 | 类型 | 起始地址 | 大小 | 用途 |
 | :--- | :--- | :--- | :--- | :--- |
-| `nvs` | data | `0x9000` | `0x5000` | WiFi 配置、系统设置、小智凭据、OTA 开关 |
+| `nvs` | data | `0x9000` | `0x5000` | WiFi 配置、系统设置、小智凭据 |
 | `otadata` | ota | `0xe000` | `0x2000` | A/B 启动分区选择标志 |
 | `app0` (`ota_0`) | app | `0x10000` | `0x600000`（6MB） | 应用固件槽位 0 |
 | `app1` (`ota_1`) | app | `0x610000` | `0x600000`（6MB） | 应用固件槽位 1（OTA 写入的另一槽） |
@@ -90,7 +94,7 @@ README.md                                   # 本说明文档
 # 低电平关机板示例
 esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
   --flash-mode dio --flash-freq 80m --flash-size 16MB \
-  0x10000 firmware/timebox_1.0.0-low21.bin
+  0x10000 firmware/timebox_1.0.1-low21.bin
 ```
 
 > 如果机器之前不在 `app0` 槽位（例如之前做过 OTA 落到了 `app1`），刷 `0x10000` 后如想强制从 `ota_0` 启动，需确保 `otadata` 指向 `ota_0`；一般情况下直接在机器上用「设置 → 版本更新」走在线 OTA 最省心。
@@ -100,13 +104,13 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 先刷 4 段系统分区（以下可合并为一条 `write-flash` 命令）：
 
 ```bash
-# 以低电平关机板为例；高电平关机板请把最后一条路径换成 timebox_1.0.0-high21.bin
+# 以低电平关机板为例；高电平关机板请把最后一条路径换成 timebox_1.0.1-high21.bin
 esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
   --flash-mode dio --flash-freq 80m --flash-size 16MB \
   0x0     factory/bootloader.bin \
   0x8000  factory/partitions.bin \
   0xe000  factory/boot_app0.bin \
-  0x10000 firmware/timebox_1.0.0-low21.bin
+  0x10000 firmware/timebox_1.0.1-low21.bin
 ```
 
 若该板 Flash 从未烧过唤醒模型（或 `spiffs` 被全擦过），还需单独写入唤醒模型：
@@ -134,12 +138,13 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 
 1. 机器先通过「设置 → WiFi 设置」连上家庭/店铺 WiFi（成功联网校时后即具备网络）。
 2. 进入「设置 → 版本更新」（第 8 项，下载箭头图标）。
-3. **默认「更新开关」是关闭的**（关闭状态下绝不联网检查更新）：
-   - 按 **`VOL+`** 打开更新开关，按 **`VOL-`** 关闭更新开关。开关状态掉电保存。
+3. **每次开机/断电重启后「更新开关」都自动恢复为关闭**（关闭状态下绝不联网检查更新）：
+   - 按 **`VOL+`** 打开更新开关，按 **`VOL-`** 关闭更新开关。开关状态**只在本次开机内有效**，掉电不保存、重启必关闭。
 4. 开关开启后，按一次 **`BOOT` 短按**手动检查更新（只读取 `version.json` 清单，不会自动下载）：
    - 显示「已是最新版本」：无需操作。
    - 显示「**新版本 x.y.z / 按 BOOT 开始升级**」：再按一次 **`BOOT` 短按**确认开始下载安装。
-5. 下载过程中屏幕显示百分比进度条与「请勿断电」，完成后自动重启进入新版本。
+5. 下载过程中屏幕显示百分比进度条与「请勿断电」，完成后自动重启进入新版本。升级完成重启后，更新开关同样会自动恢复为关闭状态。
+6. **从 v1.0.0 通过在线 OTA 升级到 v1.0.1**：机器当前在 `app0`（`0x10000`），OTA 会自动写入另一个空闲槽位 `app1`（`0x610000`）并在校验通过后切换启动分区，WiFi 配置、音量、小智绑定凭据全部保留。
 
 ### 6.2 升级安全保护机制
 
@@ -154,7 +159,7 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
 | 命令 | 作用 |
 | :--- | :--- |
 | `ou` | 查询当前固件版本、板型、开关状态、运行分区、当前更新状态、清单 URL |
-| `ou on` / `ou off` | 开启 / 关闭更新开关（写 NVS） |
+| `ou on` / `ou off` | 开启 / 关闭更新开关（仅本次开机有效，重启自动恢复关闭，不写 NVS） |
 | `ou check` | 手动触发一次检查更新（仍需开关已开启；只检查不下载） |
 | `ou go` | 在已发现新版本状态下确认开始下载升级（等价于再按一次 BOOT） |
 | `ou url <http(s)://...json>` | 修改 OTA 清单地址并存入 NVS（更换服务器无需重刷固件） |
@@ -199,20 +204,26 @@ esptool --chip esp32s3 --port /dev/cu.usbmodem212301 --baud 460800 write-flash \
   "notes": "更新说明",
   "low21": {
     "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-low21.bin",
-    "size": 5437600,
-    "sha256": "<64位十六进制sha256>"
+    "size": 5437520,
+    "sha256": "4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427"
   },
   "high21": {
     "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-high21.bin",
-    "size": 5437600,
-    "sha256": "<64位十六进制sha256>"
+    "size": 5437504,
+    "sha256": "f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7"
   }
 }
 ```
 
 > 本 `firmware` 分支同时保留各版本固件副本与 `version.json` 备份（方便浏览与归档）；设备实际拉取的是 Release 中的 `version.json` 和附件。
 
-## 9. v1.0.0 更新日志
+## 9. 更新日志
+
+### v1.0.1（2027-01-01）
+- **更新开关每次断电重启自动恢复关闭**：更新开关改为纯运行时状态，不再写入 NVS 持久化（旧版遗留的 `otaup_en` 忽略），每次开机/重启/OTA 完成后均强制回到关闭状态，用户需手动按 `VOL+` 开启才能检查更新；同时减少 NVS Flash 写入磨损。
+- 版本号升级为 `1.0.1-low`（低电平关机板）与 `1.0.1-high`（高电平关机板）；内置默认 OTA 清单地址仍为 GitHub Release `latest/download/version.json`，可直接通过在线 OTA 从 `v1.0.0` 升级。
+
+### v1.0.0
 
 首个零售基线版本，集成并实测通过：
 

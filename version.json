@@ -1,14 +1,14 @@
 {
-  "version": "1.0.0",
-  "notes": "时光盒零售固件 v1.0.0：天气时钟、小智 AI 语音、MP3、网络电台、WiFi 配网、自动/定时关机、在线 OTA 版本更新",
+  "version": "1.0.1",
+  "notes": "更新开关改为每次断电重启自动恢复关闭；版本号升级至 1.0.1",
   "low21": {
-    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.0/timebox_1.0.0-low21.bin",
-    "size": 5437600,
-    "sha256": "13bf130c961c00d196dd1424dde74b808edd5dc761e26db7d65d36d7d6c0b296"
+    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-low21.bin",
+    "size": 5437520,
+    "sha256": "4ed49c278e76b19ceebe60ba2c23134c5c5edc0585e35fb5d5ef544024533427"
   },
   "high21": {
-    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.0/timebox_1.0.0-high21.bin",
-    "size": 5437600,
-    "sha256": "713940995dacf3756a79ca8075da2dc0caa7756976f69c6c48ed3bc5c0c124ae"
+    "url": "https://github.com/yuhua2025/xiaozhi-esp32-dayustar/releases/download/v1.0.1/timebox_1.0.1-high21.bin",
+    "size": 5437504,
+    "sha256": "f8d91dc9bd503a909e7255005fe4dc3ba8d7fbc4ba2dceebc32741eb116ff1c7"
   }
 }
